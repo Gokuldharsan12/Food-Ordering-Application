@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff4d2d">
+    <title>Orders - Foodie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">Foodie</a>
+    <input class="nav-toggle" type="checkbox" id="navToggle" aria-label="Toggle navigation">
+    <label class="nav-toggle-label" for="navToggle"><span></span></label>
+    <nav>
+        <a href="index.html" class="">Home</a><a href="customer.html" class="">Customers</a><a href="restaurant.html" class="">Restaurants</a><a href="menu.html" class="">Menu</a><a href="order.html" class="active">Orders</a><a href="payment.html" class="">Payments</a>
+    </nav>
+</header>
+<main class="page-container">
+<div class="page-header"><h1>Order Management</h1><p>Place orders, search the order history and control the order lifecycle.</p></div>
+
+<section class="panel">
+    <div class="panel-header"><h2>Place Order</h2><span class="status-badge available">Order Desk</span></div>
+    <form id="orderForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="orderCustomerId">Customer ID</label><input type="number" id="orderCustomerId" placeholder="Customer ID" required></div>
+            <div class="form-group"><label for="orderRestaurantId">Restaurant ID</label><input type="number" id="orderRestaurantId" placeholder="Restaurant ID" required></div>
+            <div class="form-group"><label for="orderMenuItemId">Menu Item ID</label><input type="number" id="orderMenuItemId" placeholder="Menu item ID" required></div>
+            <div class="form-group"><label for="orderQuantity">Quantity</label><input type="number" id="orderQuantity" min="1" value="1" required></div>
+            <div class="form-group"><label for="orderPaymentMethod">Payment Method</label><select id="orderPaymentMethod" required><option value="">Select Method</option><option value="UPI">UPI</option><option value="CARD">Card</option><option value="CASH_ON_DELIVERY">Cash</option><option value="NET_BANKING">Net Banking</option></select></div>
+        </div>
+        <div class="info-box"><strong>Order rules:</strong><ul><li>Quantity must be at least 1.</li><li>Menu item must be available and belong to the selected restaurant.</li><li>Subtotal is calculated as price × quantity.</li><li>Payment amount must match the order total.</li></ul></div>
+        <button type="submit" class="btn">Place Order →</button>
+    </form>
+    <div id="orderMessage" class="message"></div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Search Orders</h2></div>
+    <div class="search-grid">
+        <div><label>Customer ID</label><div class="inline-form"><input type="number" id="searchOrderCustomer" placeholder="Customer ID"><button type="button" class="btn" id="searchOrderCustomerBtn">Search</button></div></div>
+        <div><label>Order Status</label><div class="inline-form"><select id="searchOrderStatus"><option value="">Select Status</option><option value="PLACED">Placed</option><option value="CONFIRMED">Confirmed</option><option value="PREPARING">Preparing</option><option value="OUT_FOR_DELIVERY">Out For Delivery</option><option value="DELIVERED">Delivered</option><option value="CANCELLED">Cancelled</option></select><button type="button" class="btn" id="searchOrderStatusBtn">Search</button></div></div>
+        <div><label>Order Date</label><div class="inline-form"><input type="date" id="searchOrderDate"><button type="button" class="btn" id="searchOrderDateBtn">Search</button></div></div>
+        <div><label>Restaurant ID</label><div class="inline-form"><input type="number" id="searchOrderRestaurant" placeholder="Restaurant ID"><button type="button" class="btn" id="searchOrderRestaurantBtn">Search</button></div></div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Update Order Status</h2></div>
+    <form id="updateOrderForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="updateOrderId">Order ID</label><input type="number" id="updateOrderId" placeholder="Order ID" required></div>
+            <div class="form-group"><label for="updateOrderStatus">Order Status</label><select id="updateOrderStatus" required><option value="PLACED">Placed</option><option value="CONFIRMED">Confirmed</option><option value="PREPARING">Preparing</option><option value="OUT_FOR_DELIVERY">Out For Delivery</option><option value="DELIVERED">Delivered</option><option value="CANCELLED">Cancelled</option></select></div>
+        </div>
+        <button type="submit" class="btn">Update Status</button>
+    </form>
+</section>
+
+<section class="panel danger-panel">
+    <div class="panel-header"><h2>Cancel Order</h2><span class="status-badge status-danger">Destructive</span></div>
+    <p>Orders cannot be cancelled after preparation. Confirm the order ID before continuing.</p>
+    <div class="inline-form"><input type="number" id="cancelOrderId" placeholder="Order ID"><button type="button" class="danger-btn" id="cancelOrderBtn">Cancel Order</button></div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Order Items</h2></div>
+    <form id="orderItemForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="orderItemOrderId">Order ID</label><input type="number" id="orderItemOrderId" placeholder="Order ID" required></div>
+            <div class="form-group"><label for="orderItemMenuId">Menu Item ID</label><input type="number" id="orderItemMenuId" placeholder="Menu item ID" required></div>
+            <div class="form-group"><label for="orderItemQuantity">Quantity</label><input type="number" id="orderItemQuantity" min="1" placeholder="Quantity" required></div>
+        </div>
+        <button type="submit" class="btn">+ Add Item</button>
+    </form>
+    <div class="inline-form order-item-search"><input type="number" id="viewOrderItemsId" placeholder="Order ID"><button type="button" class="btn ghost" id="viewOrderItemsBtn">View Order Items</button></div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>All Orders</h2><button type="button" class="btn ghost" id="loadOrdersBtn">↻ Refresh Orders</button></div>
+    <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Customer</th><th>Restaurant</th><th>Total</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody id="orderTableBody"></tbody></table></div>
+</section>
+</main>
+<footer><p>© 2026 <strong>Foodie</strong> · Food Ordering Application</p></footer>
+<script src="js/order.js"></script>
+</body>
+</html>

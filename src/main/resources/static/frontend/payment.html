@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff4d2d">
+    <title>Payments - Foodie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">Foodie</a>
+    <input class="nav-toggle" type="checkbox" id="navToggle" aria-label="Toggle navigation">
+    <label class="nav-toggle-label" for="navToggle"><span></span></label>
+    <nav>
+        <a href="index.html" class="">Home</a><a href="customer.html" class="">Customers</a><a href="restaurant.html" class="">Restaurants</a><a href="menu.html" class="">Menu</a><a href="order.html" class="">Orders</a><a href="payment.html" class="active">Payments</a>
+    </nav>
+</header>
+<main class="page-container">
+<div class="page-header"><h1>Payment Management</h1><p>Search payment records and keep payment statuses up to date.</p></div>
+
+<section class="panel">
+    <div class="panel-header"><h2>Search Payment</h2><span class="status-badge available">Payment Records</span></div>
+    <div class="search-grid">
+        <div><label>Payment ID</label><div class="inline-form"><input type="number" id="searchPaymentId" placeholder="Payment ID"><button type="button" class="btn" id="searchPaymentIdBtn">Search</button></div></div>
+        <div><label>Order ID</label><div class="inline-form"><input type="number" id="searchPaymentOrder" placeholder="Order ID"><button type="button" class="btn" id="searchPaymentOrderBtn">Search</button></div></div>
+        <div><label>Payment Status</label><div class="inline-form"><select id="searchPaymentStatus"><option value="">Select Status</option><option value="PENDING">Pending</option><option value="SUCCESS">Success</option><option value="FAILED">Failed</option><option value="REFUNDED">Refunded</option></select><button type="button" class="btn" id="searchPaymentStatusBtn">Search</button></div></div>
+        <div><label>Payment Method</label><div class="inline-form"><select id="searchPaymentMethod"><option value="">Select Method</option><option value="UPI">UPI</option><option value="CARD">Card</option><option value="CASH_ON_DELIVERY">Cash</option><option value="NET_BANKING">Net Banking</option></select><button type="button" class="btn" id="searchPaymentMethodBtn">Search</button></div></div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Update Payment Status</h2></div>
+    <form id="updatePaymentForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="updatePaymentId">Payment ID</label><input type="number" id="updatePaymentId" placeholder="Payment ID" required></div>
+            <div class="form-group"><label for="updatePaymentStatus">Status</label><select id="updatePaymentStatus" required><option value="PENDING">Pending</option><option value="SUCCESS">Success</option><option value="FAILED">Failed</option><option value="REFUNDED">Refunded</option></select></div>
+        </div>
+        <button type="submit" class="btn">Update Payment</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Payment Details</h2><button type="button" class="btn ghost" id="loadPaymentsBtn">↻ Refresh Payments</button></div>
+    <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Order ID</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="paymentTableBody"></tbody></table></div>
+</section>
+</main>
+<footer><p>© 2026 <strong>Foodie</strong> · Food Ordering Application</p></footer>
+<script src="js/payment.js"></script>
+</body>
+</html>

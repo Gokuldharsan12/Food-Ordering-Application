@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff4d2d">
+    <title>Menu Items - Foodie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">Foodie</a>
+    <input class="nav-toggle" type="checkbox" id="navToggle" aria-label="Toggle navigation">
+    <label class="nav-toggle-label" for="navToggle"><span></span></label>
+    <nav>
+        <a href="index.html" class="">Home</a><a href="customer.html" class="">Customers</a><a href="restaurant.html" class="">Restaurants</a><a href="menu.html" class="active">Menu</a><a href="order.html" class="">Orders</a><a href="payment.html" class="">Payments</a>
+    </nav>
+</header>
+<main class="page-container">
+<div class="page-header"><h1>Menu Items</h1><p>Manage food items, pricing, availability and restaurant assignments.</p></div>
+
+<section class="panel">
+    <div class="panel-header"><h2>Add Menu Item</h2><span class="status-badge available">Menu Catalog</span></div>
+    <form id="menuForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="menuItemName">Item Name</label><input type="text" id="menuItemName" placeholder="Food item name" required></div>
+            <div class="form-group"><label for="menuItemPrice">Price</label><input type="number" id="menuItemPrice" min="0" step="0.01" placeholder="₹ 0.00" required></div>
+            <div class="form-group"><label for="menuItemAvailability">Availability</label><select id="menuItemAvailability" required><option value="">Select Availability</option><option value="true">Available</option><option value="false">Unavailable</option></select></div>
+            <div class="form-group"><label for="menuRestaurantId">Restaurant ID</label><input type="number" id="menuRestaurantId" placeholder="Restaurant ID" required></div>
+        </div>
+        <div class="info-box"><strong>Menu rules:</strong> Price cannot be negative and a new item must be submitted as available.</div>
+        <button type="submit" class="btn">+ Add Menu Item</button>
+    </form>
+    <div id="menuMessage" class="message"></div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Search Menu</h2></div>
+    <div class="search-grid">
+        <div><label>Item Name</label><div class="inline-form"><input type="text" id="searchMenuName" placeholder="Item name"><button type="button" class="btn" id="searchMenuNameBtn">Search</button></div></div>
+        <div><label>Restaurant ID</label><div class="inline-form"><input type="number" id="searchMenuRestaurantId" placeholder="Restaurant ID"><button type="button" class="btn" id="searchMenuRestaurantBtn">Search</button></div></div>
+        <div><label>Sort By Price</label><button type="button" class="btn ghost" id="sortMenuBtn">↕ Sort by Price</button></div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Update Price & Availability</h2></div>
+    <form id="updateMenuForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="updateMenuId">Menu Item ID</label><input type="number" id="updateMenuId" placeholder="Menu item ID" required></div>
+            <div class="form-group"><label for="updateMenuPrice">Price</label><input type="number" id="updateMenuPrice" min="0" step="0.01" placeholder="₹ 0.00" required></div>
+            <div class="form-group"><label for="updateMenuAvailability">Availability</label><select id="updateMenuAvailability"><option value="true">Available</option><option value="false">Unavailable</option></select></div>
+        </div>
+        <button type="submit" class="btn">Save Menu Changes</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>All Menu Items</h2><button type="button" class="btn ghost" id="loadMenuBtn">↻ Refresh Menu</button></div>
+    <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Availability</th><th>Restaurant</th><th>Action</th></tr></thead><tbody id="menuTableBody"></tbody></table></div>
+</section>
+</main>
+<footer><p>© 2026 <strong>Foodie</strong> · Food Ordering Application</p></footer>
+<script src="js/menu.js"></script>
+</body>
+</html>

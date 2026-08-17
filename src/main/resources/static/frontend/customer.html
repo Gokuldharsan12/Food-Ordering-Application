@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff4d2d">
+    <title>Customers - Foodie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">Foodie</a>
+    <input class="nav-toggle" type="checkbox" id="navToggle" aria-label="Toggle navigation">
+    <label class="nav-toggle-label" for="navToggle"><span></span></label>
+    <nav>
+        <a href="index.html" class="">Home</a><a href="customer.html" class="active">Customers</a><a href="restaurant.html" class="">Restaurants</a><a href="menu.html" class="">Menu</a><a href="order.html" class="">Orders</a><a href="payment.html" class="">Payments</a>
+    </nav>
+</header>
+<main class="page-container">
+<div class="page-header"><h1>Customer Management</h1><p>Create, search and maintain customer information.</p></div>
+
+<section class="panel">
+    <div class="panel-header"><h2>Create Customer</h2><span class="status-badge available">Ready</span></div>
+    <form id="customerForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="customerName">Name</label><input type="text" id="customerName" placeholder="Enter customer name" required></div>
+            <div class="form-group"><label for="customerEmail">Email</label><input type="email" id="customerEmail" placeholder="name@example.com" required></div>
+            <div class="form-group"><label for="customerContact">Contact</label><input type="text" id="customerContact" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" placeholder="10 digit contact number" required></div>
+            <div class="form-group"><label for="customerAddress">Address</label><input type="text" id="customerAddress" placeholder="Enter address" required></div>
+        </div>
+        <button type="submit" class="btn">+ Create Customer</button>
+    </form>
+    <div id="customerMessage" class="message"></div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Find a Customer</h2></div>
+    <div class="search-grid">
+        <div><label>Name</label><div class="inline-form"><input type="text" id="searchCustomerName" placeholder="Customer name"><button type="button" class="btn" id="searchCustomerNameBtn">Search</button></div></div>
+        <div><label>Email</label><div class="inline-form"><input type="email" id="searchCustomerEmail" placeholder="Customer email"><button type="button" class="btn" id="searchCustomerEmailBtn">Search</button></div></div>
+        <div><label>Contact</label><div class="inline-form"><input type="text" id="searchCustomerContact" maxlength="10" inputmode="numeric" placeholder="10 digit number"><button type="button" class="btn" id="searchCustomerContactBtn">Search</button></div></div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Update Customer</h2></div>
+    <form id="updateCustomerForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="updateCustomerId">Customer ID</label><input type="number" id="updateCustomerId" placeholder="Customer ID" required></div>
+            <div class="form-group"><label for="updateCustomerName">Name</label><input type="text" id="updateCustomerName" placeholder="Updated name"></div>
+            <div class="form-group"><label for="updateCustomerEmail">Email</label><input type="email" id="updateCustomerEmail" placeholder="Updated email"></div>
+            <div class="form-group"><label for="updateCustomerContact">Contact</label><input type="text" id="updateCustomerContact" maxlength="10" inputmode="numeric" placeholder="10 digit number"></div>
+            <div class="form-group"><label for="updateCustomerAddress">Address</label><input type="text" id="updateCustomerAddress" placeholder="Updated address"></div>
+        </div>
+        <button type="submit" class="btn">Save Customer Changes</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>All Customers</h2><button type="button" class="btn ghost" id="loadCustomersBtn">↻ Refresh Customers</button></div>
+    <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Address</th><th>Action</th></tr></thead><tbody id="customerTableBody"></tbody></table></div>
+</section>
+</main>
+<footer><p>© 2026 <strong>Foodie</strong> · Food Ordering Application</p></footer>
+<script src="js/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff4d2d">
+    <title>Restaurants - Foodie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="index.html">Foodie</a>
+    <input class="nav-toggle" type="checkbox" id="navToggle" aria-label="Toggle navigation">
+    <label class="nav-toggle-label" for="navToggle"><span></span></label>
+    <nav>
+        <a href="index.html" class="">Home</a><a href="customer.html" class="">Customers</a><a href="restaurant.html" class="active">Restaurants</a><a href="menu.html" class="">Menu</a><a href="order.html" class="">Orders</a><a href="payment.html" class="">Payments</a>
+    </nav>
+</header>
+<main class="page-container">
+<div class="page-header"><h1>Restaurant Management</h1><p>Build and maintain the restaurant directory used by the ordering flow.</p></div>
+
+<section class="panel">
+    <div class="panel-header"><h2>Add Restaurant</h2><span class="status-badge available">Live Directory</span></div>
+    <form id="restaurantForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="restaurantName">Name</label><input type="text" id="restaurantName" placeholder="Restaurant name" required></div>
+            <div class="form-group"><label for="restaurantLocation">Location</label><input type="text" id="restaurantLocation" placeholder="City / area" required></div>
+            <div class="form-group"><label for="restaurantRating">Rating</label><input type="number" id="restaurantRating" min="0" max="5" step="0.1" placeholder="0 - 5" required></div>
+            <div class="form-group"><label for="restaurantVenue">Venue</label><input type="text" id="restaurantVenue" placeholder="Restaurant venue" required></div>
+        </div>
+        <button type="submit" class="btn">+ Add Restaurant</button>
+    </form>
+    <div id="restaurantMessage" class="message"></div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Search Restaurants</h2></div>
+    <div class="search-grid">
+        <div><label>Restaurant Name</label><div class="inline-form"><input type="text" id="searchRestaurantName" placeholder="Name"><button class="btn" id="searchRestaurantNameBtn" type="button">Search</button></div></div>
+        <div><label>Location</label><div class="inline-form"><input type="text" id="searchRestaurantLocation" placeholder="Location"><button class="btn" id="searchRestaurantLocationBtn" type="button">Search</button></div></div>
+        <div><label>Rating Greater Than</label><div class="inline-form"><input type="number" id="searchRestaurantRating" min="0" max="5" step="0.1" placeholder="Rating"><button class="btn" id="searchRestaurantRatingBtn" type="button">Search</button></div></div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>Update Restaurant</h2></div>
+    <form id="updateRestaurantForm">
+        <div class="form-grid">
+            <div class="form-group"><label for="updateRestaurantId">Restaurant ID</label><input type="number" id="updateRestaurantId" placeholder="Restaurant ID" required></div>
+            <div class="form-group"><label for="updateRestaurantName">Name</label><input type="text" id="updateRestaurantName" placeholder="Updated name"></div>
+            <div class="form-group"><label for="updateRestaurantLocation">Location</label><input type="text" id="updateRestaurantLocation" placeholder="Updated location"></div>
+            <div class="form-group"><label for="updateRestaurantRating">Rating</label><input type="number" id="updateRestaurantRating" min="0" max="5" step="0.1" placeholder="0 - 5"></div>
+            <div class="form-group"><label for="updateRestaurantVenue">Venue</label><input type="text" id="updateRestaurantVenue" placeholder="Updated venue"></div>
+        </div>
+        <button type="submit" class="btn">Save Restaurant Changes</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-header"><h2>All Restaurants</h2><button type="button" class="btn ghost" id="loadRestaurantsBtn">↻ Refresh Restaurants</button></div>
+    <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Location</th><th>Rating</th><th>Venue</th><th>Action</th></tr></thead><tbody id="restaurantTableBody"></tbody></table></div>
+</section>
+</main>
+<footer><p>© 2026 <strong>Foodie</strong> · Food Ordering Application</p></footer>
+<script src="js/restaurant.js"></script>
+</body>
+</html>
